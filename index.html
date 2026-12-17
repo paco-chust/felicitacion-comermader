@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Feliz Navidad, Comermader! — de Splass Design</title>
+<meta property="og:title" content="¡Feliz Navidad, Comermader!">
+<meta property="og:description" content="Tenemos un parte de trabajo urgente para vosotros… 🎄">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0c1630; --noche2:#16264d; --oro:#f2b544; --naranja:#f07b2c;
+    --papel:#fbf7ef; --tinta:#1d2233; --rojo:#c8312f; --verde:#2f7d4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,sans-serif;color:var(--papel);
+    background:radial-gradient(ellipse at 50% 0%, var(--noche2) 0%, var(--noche) 65%);
+    min-height:100vh;overflow-x:hidden;background-attachment:fixed;
+  }
+  canvas#nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:40px 20px 60px;text-align:center}
+
+  .logos{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .logos .chip{background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .logos .chip img{display:block}
+  .logos .x{font-size:28px;color:var(--oro);font-weight:800}
+  .logo-splass{height:28px}
+  .logo-comer{height:34px;width:auto}
+
+  h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(38px,8vw,66px);line-height:1.05;letter-spacing:-.5px}
+  h1 em{color:var(--oro);font-style:italic;font-weight:500}
+  .sub{margin:16px auto 0;max-width:520px;font-size:18px;opacity:.85;line-height:1.5}
+
+  /* Sobre */
+  .sobre-wrap{margin:44px auto 0;perspective:1200px;max-width:520px}
+  button.sobre{
+    all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;
+    background:linear-gradient(135deg,var(--rojo),#9d2120);border-radius:16px;
+    padding:34px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;overflow:hidden;
+    transition:transform .3s;
+  }
+  button.sobre:hover{transform:translateY(-4px) rotate(-.5deg)}
+  button.sobre:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+  .sobre::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,transparent 0 18px,rgba(255,255,255,.05) 18px 36px)}
+  .sobre .sello{display:inline-block;background:var(--oro);color:var(--tinta);font-weight:800;
+    font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:4px;transform:rotate(-3deg);margin-bottom:14px}
+  .sobre .txt{font-family:Fraunces,serif;font-size:26px;position:relative}
+  .sobre .tap{margin-top:10px;font-size:14px;opacity:.8;position:relative;animation:lat 1.6s infinite}
+  @keyframes lat{50%{opacity:.35}}
+
+  /* Parte de trabajo */
+  .parte{
+    display:none;margin:44px auto 0;max-width:560px;text-align:left;
+    background:var(--papel);color:var(--tinta);border-radius:6px;padding:28px 26px 30px;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;
+    font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.55;
+    transform-origin:top center;animation:sale .7s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  .parte.abierto{display:block}
+  @keyframes sale{from{opacity:0;transform:translateY(-30px) rotateX(-40deg)}to{opacity:1;transform:none}}
+  .parte::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;
+    background:radial-gradient(circle at 8px 0,transparent 7px,var(--papel) 8px) 0 0/16px 12px repeat-x}
+  .parte .cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px dashed #c9c1b0;padding-bottom:14px;margin-bottom:14px;gap:10px}
+  .parte .cab b{font-family:Inter,sans-serif;font-size:18px;font-weight:800;letter-spacing:1px}
+  .parte .cab small{display:block;opacity:.65}
+  .parte .num{text-align:right;white-space:nowrap}
+  .fila{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #ece5d6}
+  .fila span:first-child{opacity:.6;text-transform:uppercase;font-size:12px;padding-top:2px}
+  .fila.linea{opacity:0;animation:aparece .4s forwards}
+  @keyframes aparece{to{opacity:1}}
+  .estado{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px;flex-wrap:wrap}
+  .reparado{border:3px solid var(--verde);color:var(--verde);font-family:Inter,sans-serif;font-weight:800;
+    letter-spacing:3px;padding:6px 14px;border-radius:6px;transform:rotate(-8deg) scale(2);opacity:0;
+    animation:sello .5s 2.6s forwards}
+  @keyframes sello{to{transform:rotate(-8deg) scale(1);opacity:1}}
+  .firma-cli{font-size:12px;opacity:.6}
+
+  .mensaje{display:none;margin:56px auto 0;max-width:560px;opacity:0}
+  .mensaje.abierto{display:block;animation:aparece 1s 3.2s forwards}
+  .mensaje p{font-size:19px;line-height:1.6;margin-bottom:14px}
+  .mensaje .grande{font-family:Fraunces,serif;font-size:clamp(30px,6vw,44px);color:var(--oro);margin:26px 0 8px}
+  .mensaje .firma{margin-top:24px;font-size:16px;opacity:.85}
+  .mensaje .firma b{color:#fff}
+  .arbol{font-size:40px;margin-top:20px}
+  footer{position:relative;z-index:2;text-align:center;font-size:12px;opacity:.45;padding:0 20px 30px}
+  @media (max-width:480px){.logos{flex-direction:column;gap:8px}.logos .x{font-size:22px}}
+  @media (max-width:520px){.fila{grid-template-columns:1fr}.fila span:first-child{padding-top:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.reparado,.fila.linea,.mensaje.abierto{opacity:1}.reparado{transform:rotate(-8deg)}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main>
+  <div class="logos">
+    <div class="chip"><img class="logo-splass" alt="Splass Design" src="data:image/png;base64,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"></div>
+    <span class="x" aria-hidden="true">♥</span>
+    <div class="chip"><img class="logo-comer" alt="Comermader" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAA5CAMAAAC7z+bbAAAASFBMVEX///////7+/////v7+/v/+/v7+/v39/v79/f38/Pz7/Pzw8/PL1NWhs7V6hooycXVATVM4Rk03RUwDWF42REszQUgvPUQpOD+lnYQSAAAL30lEQVR42u1baXfjqBIlcWvEjqRo+f//9N1aQMhxnO5z5sP0izVn0hiDKF1quVXIZnhdv32ZFwT/AljWdu0XTk/BssZ4b+1ITW/sC64nYFkTgsEFpfLGoPlC60uwvAml5BSB0mBCKtkb/8LqEVjW2zGUD7pKiT5Rs8QXWvdgWe+9I5vLH3KlWGrLvI3w+vYFVvtEV0guCUAlxo925eDh9X+087qA9R5iyuWjeDXC0GEFi0SAhNt/gSVeXbEJolj5V6pA5RgYx0KQuRdYBFZW78SKla1il+P4FnP1XcX/XL91gmXfNQSK8VUbzLC+VE5zBJb+BRZ4qILBChaNUgYTeqhYtcafDtZYXVZgcBJ/yuFOrX62apmWKxvP/jwLSoYiYjLDmCQU5sQXfDwM9Ilq/V8zMVOduwEUrDcUA0sYIlki+/zCaQ9dxFlDSAE59iOcHLp11F+BmKPrT0Q1NRfMH5HBCiaRSgElwiqBwzNOXplDSxnHTyvzOOfl37/ArRm9/hQsQ1kNg1VImaBYocA13SLFQio7XB0XdO12lyc5wTPngv9TCv/5GhjiWYq4YCf2T8CyPjcumkmn8CfCa402DFTVCsTq77w88Bwv1a+Yp3U/jn3Hn+PI/3nq6kzcN1z7H5QIzMncGSw1wCGybkgqGMDfg1D4E62eyTtY8Xxs61yv/a8Aa1uWZZ3/ICVhsNJJRmF2GaY4in3ai3GzpZUGlu/WLcc6L+u6zDP/AVj2cYX6zhbGR80nXQ+L3GfHaJ/Xx7tOBmtdtqk3w68kHRtYrhEsBYuftJs2gg/YBpgWbU62ZU2cdoEKJrhMK5uhbSGSbuadPctAHIW4boadctoHOfrA5PgLd86rs5yr33MksxSYZSY3rXcdIJ7n22t0lo/e3YEl3d3Yc4lOsyp1j7YwWOkB67QDHBd8N0fCdAELX00HFAoL71MWp5nze/P7xtxuHCftJQiRnzOjVK6pyf2u6SozFXP2dbMGc2ufeSDzlaFrXhZ649s0nZFtp2/jDrB2BUu6RVJ7MSh3hkz+KyWZSCgArBgfxQevERHU4R08owPLZMZq3uYUWji2+syBIiQuAtmdQShFeEr+Kt0gjjbbJptRejKNs9dZ6MV9Y5JI5utMV5tNeg8vq6sT/7HDnUh5g9D75O66k544/KpLBBKfu8zQnFYiDUPvL397YLZvZIFZmQMMNytYeI5pIxvc4CqNqK6rgiFEcoTE/xNSJ8d9B2LQMZk08zc7+tMizUlkgl2XVQPrNiXWGg5dxxQyOieQmYy7rEeEA+DbY2bkpTAjvVnxDfNKX/LqS5aNIJHmKtJCYBXdjKukpO0TC4olcNfEO01gjVIQzcpEh9tjv0qFUnVYKKGmwSmfTaRYy7JB1+w13iSst0h8XLaDoSC/Oi/zkdOhwbNvTiJm2nf0rPRnIUHJGyNyQQ3yscxbwd5neMllxgIafqfWXPnJCF7IRFhJZ/bqXo9VRWJz4FDE3STptmFFjA3kpAs54gUgor+CBZ9TOHcuwOJ5lmz+MT7XbHrwCglb4fyJWrE2YDk89L7M5P2BlnPiKrZpXkTcdVk3ApOaM57Tk+4htMKblGlH30xMCGDRAB7KPhlg4bsJA/kmM/2nzT1b2cN9m4glbyvHHll84nkb6dCmYDn1ujPGTxv4BD8Lg0UGw0sKLIaNkFWLNyx/DZYJnCNq+TT7m/qgSfQ5Dv4uJEwbCbYvLALjyRGbhq8bINxXQWCh/V8qWJi3k+QZ1C6jmx7eVrDw0Dvpn2ewVlYd/WbVpgQ4N+RJclrPm7nspPjvPG2hQJQSeQ8Bi/cbveCTaVqFfHkBCytijUPBYkqauXgV34cIbR2/LCikQt4vVg6v1j595iun34c0VJKugFK6KY+EfhZXhsRJ4ExGzBp9OKo0XuZR1Fnl4ucEWEWfOsVcIdJmFYWAIsKhbmLnW+8iEgciko+UCAgwQlB877Q3NbDI9lMW5ooaQamElOeFr3NgrAvnbk+0BvZBjP8Or3uXesnOgeFSaMDOqWRVYHjAJHCSw45b06zMiiX5O285jIAZJAGRPBME1lrWAN2sdaWAJzpZOIIaTultkC0hsBzrI4PpQaBOWJLCxpKKMhs1Q3YejTrUSEj/hME/LRdw2MyhWiI9GTKdh2B5MTfRfhgfi4lBo4IFIYONIg4NwSNLrwbXTQpohTzGTmDt6hjBSm3bCYDvxyJWi6YRnDPvLPSA+Me0K8zRyL7KjgynDrk6TSp2K6dr/5BWM7KkbxretWhcghT7nld3RqlvBT3ZoMjZmeG7veIq7ItzTHiQQ/eUwSIZ3iueW6QSEYG1MCwb29shF4f+ChYP7dT2SANCdK5gaZPTB6ZdIAkcVjk0RKWhUEfIgwNjGQywrBh7v2Im5dWb+c5r1+wlFDGsp3UNS8Nxpl+qGXYO/hIaBKzqPz6BRcTZCwLrQoySwZInknSg5POKAlZzjCdYtF2iWakHy3EKBqAmBIRNIkBs+yT8RMFAWFddns4FC2s4M/xKkcQMY02MwaHyN6o1iMOSkx+JEO69OnJnz7TsDixbzRA1H9Z+4oLdEDFmyKZgUafmkLirkNJmYAyW+N4oQUDBGhpY2Id1Z8oECBKr6tzvE+44RIm/UcEiWOqKtlk6WW8HllUPVKRa+l1xRw4XC5VzZJfVY4vLRuLqqKhsTG9jg7OqCfQYAhZ2/wJWZLA07rGQdUedu1Fo6W0CT8LPvxFYrAFMo4ZbtSwf1OFQmtWUUsCCjsF41U0QWG7gO4gr+8UZbVVehMg+yJtWoYE+4iTnW0Mcg7Csj/Jm+3SHHqWlhiF0PrhGNdn+EywJ6tUiJejX6MaOh4oGNUm+gOXYsSkd0nXw0EYssrk4Nj1n25bI/mnYq2QlNpEQoiyVKTj4OeET2x1YGND8NZLo7+rBem4dW22Cn3mpjCRy8jqxCOKTiVwm0RaGpdIbBYuF9PL0omTCNzUrd8iGq/pewFo0Uqm5MFhelCyJLdOdYVnnlmAo09cNvC4xY+Z5NWED3btp0Y63b30A1jCGkJVlgjl8V5DWumoJQd0bLDwjP2GzQBq7UVl50tWod5+nibj6wpHH9ZqVT/rZikvs9ilo7eJwJ9Ixf7ruT2DFHqytgsUGt6TBhgqWN5qZrZR0wu2zPZAlS87AxJ5XrGJ84tpkhqi3C1qY+P2pjLDYSxJpkrjTRf9s2FJL+fBG2S5yd/pnpae2HLGXmmVI0wtVXSTrY+rP8ziQL+RLWB95lmpWGw7p0Vqq+9qkadVnrROKFunQVZyisnJ6iCQMy8ycMibJYnmj900cajyqRHc+K2k5If3Gq7bq48qZF9kReCNE35XgbV912I450QksmQoSw0NTMm7aG1kCpYvEbMcBRHvv6vlRwJJZvvISHi4asNLBg4K1ajNKtYE+6FRH+4DqAgu0oAaC/nXjErzUR9qKh0afRZb45OCTEVOEBnv7W3b40ZcIIYiUrpTW5Vroq53Q8Gj+EXoDs5yo5jGajBx7WjPLgJ3GNzc5HE9TpYgH2RrhuspQp2DR8EnA6prckglJyluAX6cOkpxlVtgV4vDqU5QqW+jE39hdqET3YGUpZvFrRfQmyLcHbvJKUs8yKGpJYRIZQ8TRUCtLSicXSlkTfeSLR4TatNqMtfLrYqo3C/YyVCsaMtw/bAaRMvLC5jLV4dxKukEvdN5F0kzi+3PF6C+nOxreKO5jfCnfH5D60vLoMxNy55HGecorNXgpZbvP58CPm4r99V53p8fdd4+bg2vty1SrH62763f34j84sAZ1GGv1UyhS/O5NSEU33b96RCSF3x7ojnJqZ2fbypJFwkfN82ilK1HffS8f3V1z6JrdKdJ1qty1TXwk/v0SJ4N/a+9fUZWcXu34LQ+fzTD+vFeOrE/nOwxcWsRuPntfTQo1P/EnKmzqMX90r9p+924JgZV/5BvxchTWwUUHg2c8+wKs7H/kL8VMPaXFGWrp3ykanxjiT/3hk9HA74wwjcTU5ptfUpgf+gquOSPn2PGM5x5pfP1ogF8K5ev148LXb6RfYL3AeoH191//Az3ED54619GEAAAAAElFTkSuQmCC"></div>
+  </div>
+
+  <h1>¡Feliz Navidad,<br><em>Comermader!</em></h1>
+  <p class="sub">Os hemos abierto un parte de trabajo urgente. Prioridad máxima. No admite demora.</p>
+
+  <div class="sobre-wrap">
+    <button class="sobre" id="abrir" aria-controls="parte" aria-expanded="false">
+      <div class="sello">URGENTE · SAT</div>
+      <div class="txt">Parte de trabajo<br><span style="white-space:nowrap">nº 2026-12-25</span></div>
+      <div class="tap">Toca para abrirlo 👆</div>
+    </button>
+  </div>
+
+  <section class="parte" id="parte" aria-live="polite">
+    <div class="cab">
+      <div><b>PARTE DE TRABAJO</b><small>Servicio Técnico Navideño</small></div>
+      <div class="num"><small>Nº 2026-12-25</small><small>Prioridad: 🔴 MÁXIMA</small></div>
+    </div>
+    <div class="fila linea" style="animation-delay:.2s"><span>Cliente</span><span>Splass Design, S.L. — Torrent</span></div>
+    <div class="fila linea" style="animation-delay:.5s"><span>Máquina</span><span>El equipo de Splass, modelo 2026 (muy usado, sin parar ni en agosto)</span></div>
+    <div class="fila linea" style="animation-delay:.8s"><span>Avería</span><span>Nivel de turrón por debajo del mínimo. Pitido continuo de "¿cuándo son las vacaciones?"</span></div>
+    <div class="fila linea" style="animation-delay:1.1s"><span>Diagnóstico</span><span>Exceso de horas de corte, canteado y taladro. Falta de engrase con cava.</span></div>
+    <div class="fila linea" style="animation-delay:1.4s"><span>Solución</span><span>Parada técnica del 24 al 6. Reponer turrón, polvorones y cariño de la familia. Recalibrar con buena comida.</span></div>
+    <div class="fila linea" style="animation-delay:1.7s"><span>Desplazamiento</span><span>No se cobra: de Beniparrell a Torrent sabemos que venís volando 🚀</span></div>
+    <div class="fila linea" style="animation-delay:2s"><span>Garantía</span><span>Amistad ampliada a 2027 y siguientes. Sin letra pequeña.</span></div>
+    <div class="estado">
+      <span class="firma-cli">Firma conforme: Splass Design ✍️</span>
+      <span class="reparado">✔ REPARADO</span>
+    </div>
+  </section>
+
+  <section class="mensaje" id="mensaje">
+    <p>Bromas aparte: gracias por un año más estando ahí. Por coger el teléfono cuando una máquina se pone rebelde, por las soluciones rápidas y, sobre todo, por ser amigos además de proveedores.</p>
+    <p>Que estas fiestas no se os pare nada… salvo el trabajo, un ratito.</p>
+    <div class="grande">Feliz Navidad y próspero 2027</div>
+    <div class="firma">Un abrazo enorme de<br><b>Paco y todo el equipo de Splass Design</b></div>
+    <div class="arbol" aria-hidden="true">🎄</div>
+  </section>
+</main>
+<footer>Splass Design, S.L. · Torrent (Valencia)</footer>
+
+<script>
+  // Nieve
+  const c=document.getElementById('nieve'),x=c.getContext('2d');let W,H,copos=[];
+  function tam(){W=c.width=innerWidth;H=c.height=innerHeight}
+  addEventListener('resize',tam);tam();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(let i=0;i<(reduce?0:Math.min(140,W/8));i++)copos.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.6,v:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
+  (function anim(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    for(const p of copos){p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+    requestAnimationFrame(anim)})();
+
+  // Abrir parte
+  const b=document.getElementById('abrir');
+  b.addEventListener('click',()=>{
+    b.setAttribute('aria-expanded','true');
+    b.parentElement.style.display='none';
+    document.getElementById('parte').classList.add('abierto');
+    document.getElementById('mensaje').classList.add('abierto');
+    document.getElementById('parte').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+</script>
+</body>
+</html>
